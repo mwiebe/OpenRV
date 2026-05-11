@@ -50,12 +50,43 @@ namespace Mu
 {
     using namespace std;
 
-    SignalSpy::SignalSpy(QObject* o, const char* sig, const Function* F, Process* p)
-        : QSignalSpy(o, sig)
+    SignalSpy::SignalSpy(QObject* o, const char* sig_str, const Function* F, Process* p)
+        : QObject(nullptr)
         , _F(F)
         , _process(p)
         , _env(p->callEnv())
     {
+        // Qt-style signal strings are prefixed with '2' (the QSIGNAL value);
+        // strip it if present, normalize, then look up the QMetaMethod.
+        QByteArray normalized;
+        if (sig_str && sig_str[0] >= '0' && sig_str[0] <= '9')
+            normalized = QMetaObject::normalizedSignature(sig_str + 1);
+        else
+            normalized = QMetaObject::normalizedSignature(sig_str ? sig_str : "");
+        sig = normalized;
+
+        if (o)
+        {
+            int sigIdx = o->metaObject()->indexOfSignal(normalized.constData());
+            if (sigIdx >= 0)
+            {
+                signalMethod = o->metaObject()->method(sigIdx);
+                // Record QMetaType IDs for each signal parameter — used below
+                // to construct QVariants for opaque-pointer arg dispatch.
+                for (const QByteArray& tn : signalMethod.parameterTypes())
+                {
+                    args.append(QMetaType::fromName(tn).id());
+                }
+                // Connect signal → our pseudo-slot id (1 past our class's
+                // real methods). qt_metacall below intercepts that id.
+                QMetaObject::connect(o, sigIdx, this, SignalSpy::staticMetaObject.methodCount());
+            }
+            else
+            {
+                std::cout << "WARNING: SignalSpy: signal not found: " << normalized.constData() << std::endl;
+            }
+        }
+
         const MuLangContext* c = static_cast<const MuLangContext*>(p->context());
         _argTypes.resize(F->numArgs());
 
