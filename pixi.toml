@@ -1,0 +1,67 @@
+[workspace]
+name = "openrv"
+version = "0.1.0"
+description = "OpenRV build environment via conda-forge"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+# Core build tools
+python = "3.11.*"
+cmake = ">=3.31,<4"
+ninja = "*"
+meson = "*"
+pkgconfig = "*"
+rust = ">=1.92"
+perl = "*"
+
+# Autotools / shell utilities (used by FFmpeg, OpenSSL, Python builds)
+m2-bash = "*"
+m2-base = "*"
+m2-coreutils = "*"
+m2-autoconf = "*"
+m2-automake-wrapper = "*"
+m2-libtool = "*"
+m2-m4 = "*"
+m2-make = "*"
+m2-bison = "*"
+m2-flex = "*"
+m2-patch = "*"
+m2-pkg-config = "*"
+m2-grep = "*"
+m2-sed = "*"
+m2-gawk = "*"
+m2-findutils = "*"
+
+# Mingw-w64 toolchain (used by some autotools-based deps)
+m2w64-toolchain = "*"
+libarchive = "*"
+glew = "*"
+
+# Native Windows tools
+nasm = "*"
+m2-p7zip = "*"
+m2-unzip = "*"
+m2-zip = "*"
+
+# Python build helpers
+psutil = "*"
+pip = "*"
+
+# Qt 6.10 (latest series available on conda-forge with WebEngine)
+# Note: qt6-declarative (Qml/Quick) is bundled inside qt6-main on conda-forge.
+# qt6-websockets is not packaged separately either.
+qt6-main = "6.10.*"
+qt6-webengine = "6.10.*"
+qt6-multimedia = "6.10.*"
+
+[activation.env]
+# Point OpenRV's Qt detection at the conda-forge Qt prefix
+QT_HOME = "$CONDA_PREFIX/Library"
+WIN_PERL = "$CONDA_PREFIX/Library/bin"
+RV_VFX_PLATFORM = "CY_CONDA_FORGE"
+
+[tasks]
+# Convenience entry point: drop into a bash shell with everything wired up.
+# Run from a Git Bash or cmd: `pixi run shell`
+shell = "bash --login"

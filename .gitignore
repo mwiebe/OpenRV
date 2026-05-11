@@ -3,6 +3,9 @@
 .vscode/**
 .idea/**
 
+# pixi-managed local env (see pixi.toml / pixi-bootstrap.sh)
+.pixi/
+
 # Qt generated
 **/*.moc
 **/moc_*.cpp
