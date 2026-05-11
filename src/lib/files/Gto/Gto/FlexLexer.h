@@ -48,6 +48,13 @@
 // Never included before - need to define base class.
 #define __FLEX_LEXER_H
 
+// flex 2.6+ generated scanners reference FLEX_STD as a no-op qualifier prefix
+// (e.g. `FLEX_STD std::istream*`). The system FlexLexer.h defines it; we
+// replace that header via flexfilter.sed, so define it here too.
+#ifndef FLEX_STD
+#define FLEX_STD
+#endif
+
 #include <iostream>
 
 #if GTO_FLEX_APPLE == 1

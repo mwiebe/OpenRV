@@ -50,6 +50,12 @@
 // Never included before - need to define base class.
 #define __FLEX_LEXER_H
 
+// flex 2.6+ generated scanners reference FLEX_STD as a no-op qualifier prefix.
+// The system FlexLexer.h defines it; we replace that header via flexfilter.sed.
+#ifndef FLEX_STD
+#define FLEX_STD
+#endif
+
 #include <iostream>
 
 #if MU_FLEX_APPLE == 1
