@@ -23,7 +23,7 @@ fi
 
 __rv_select_vfx_platform() {
   # If RV_VFX_PLATFORM is already set to a valid value, use it.
-  if [[ "$RV_VFX_PLATFORM" =~ ^CY202(3|4|5|6)$ ]]; then
+  if [[ "$RV_VFX_PLATFORM" =~ ^(CY202(3|4|5|6)|CY_CONDA_FORGE)$ ]]; then
     echo "RV_VFX_PLATFORM already set to $RV_VFX_PLATFORM."
     return
   fi
@@ -37,7 +37,7 @@ __rv_select_vfx_platform() {
   while [ -z "$RV_VFX_PLATFORM" ]; do
     echo "Please select the VFX Platform year to build for:"
     PS3="Enter a number: "
-    select opt in CY2023 CY2024 CY2025 CY2026; do
+    select opt in CY2023 CY2024 CY2025 CY2026 CY_CONDA_FORGE; do
       if [[ -n "$opt" ]]; then
         export RV_VFX_PLATFORM=$opt
         echo "Using VFX Platform: $RV_VFX_PLATFORM"

@@ -32,6 +32,13 @@ SET(RV_DEPS_QT_TRANSLATIONS_FOLDER
     CACHE STRING "Path to the Qt translations files folder"
 )
 
+# Plugins folder. Standard Qt installer layout is ${RV_DEPS_QT_LOCATION}/plugins but conda-forge places plugins at ${PREFIX}/Library/lib/qt6/plugins, so allow
+# override.
+SET(RV_DEPS_QT_PLUGINS_FOLDER
+    "${RV_DEPS_QT_LOCATION}/plugins"
+    CACHE STRING "Path to the Qt plugins folder"
+)
+
 FILE(GLOB QT6_CMAKE_DIRS ${RV_DEPS_QT_LOCATION}/lib/cmake/*)
 FOREACH(
   QT6_CMAKE_DIR
@@ -331,14 +338,14 @@ IF(RV_TARGET_WINDOWS)
   # Copy the Qt plugins
   FILE(
     GLOB _qt_plugins_dirs
-    RELATIVE ${RV_DEPS_QT_LOCATION}/plugins
-    ${RV_DEPS_QT_LOCATION}/plugins/*
+    RELATIVE ${RV_DEPS_QT_PLUGINS_FOLDER}
+    ${RV_DEPS_QT_PLUGINS_FOLDER}/*
   )
   FOREACH(
     _qt_plugin_dir
     ${_qt_plugins_dirs}
   )
-    COPY_ONLY_LIBS_MATCHING_BUILD_TYPE(${RV_DEPS_QT_LOCATION}/plugins/${_qt_plugin_dir} ${RV_STAGE_PLUGINS_QT_DIR}/${_qt_plugin_dir})
+    COPY_ONLY_LIBS_MATCHING_BUILD_TYPE(${RV_DEPS_QT_PLUGINS_FOLDER}/${_qt_plugin_dir} ${RV_STAGE_PLUGINS_QT_DIR}/${_qt_plugin_dir})
   ENDFOREACH()
 
   # Copy the Qt import libs
@@ -355,13 +362,13 @@ IF(RV_TARGET_WINDOWS)
 
   MESSAGE(STATUS "Copying Qt translations files ...")
   FILE(
-    COPY "${RV_DEPS_QT_LOCATION}/translations"
+    COPY "${RV_DEPS_QT_TRANSLATIONS_FOLDER}"
     DESTINATION "${RV_STAGE_ROOT_DIR}"
   )
 
   MESSAGE(STATUS "Copying Qt resources files ...")
   FILE(
-    COPY "${RV_DEPS_QT_LOCATION}/resources"
+    COPY "${RV_DEPS_QT_RESOURCES_FOLDER}"
     DESTINATION "${RV_STAGE_ROOT_DIR}"
   )
 ENDIF()

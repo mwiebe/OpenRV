@@ -76,12 +76,19 @@ SET(_build_dir
     ${RV_DEPS_BASE_DIR}/${_python3_target}/build
 )
 
-FETCHCONTENT_DECLARE(
-  ${_pyside_target}
-  URL ${_pyside_archive_url}
-  URL_HASH MD5=${_pyside_download_hash}
-  SOURCE_SUBDIR "sources" # Avoids the top level CMakeLists.txt
-)
+IF(_pyside_download_hash STREQUAL "")
+  FETCHCONTENT_DECLARE(
+    ${_pyside_target}
+    URL ${_pyside_archive_url} SOURCE_SUBDIR "sources" # Avoids the top level CMakeLists.txt
+  )
+ELSE()
+  FETCHCONTENT_DECLARE(
+    ${_pyside_target}
+    URL ${_pyside_archive_url}
+    URL_HASH MD5=${_pyside_download_hash}
+    SOURCE_SUBDIR "sources" # Avoids the top level CMakeLists.txt
+  )
+ENDIF()
 
 FETCHCONTENT_MAKEAVAILABLE(${_pyside_target})
 
