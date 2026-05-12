@@ -82,6 +82,16 @@ SET_PROPERTY(
 )
 
 #
+# Extra DLL search directories used by the Windows install step to walk runtime dependencies and bundle missing transitive DLLs (e.g. zstd / icu pulled in by
+# Qt6 from a conda-forge or pixi-managed environment).
+#
+# Semi-colon separated list of absolute paths. Empty by default.
+SET(RV_INSTALL_EXTRA_DLL_DIRS
+    ""
+    CACHE STRING "Extra DLL search dirs for the Windows install dependency walker"
+)
+
+#
 # FFmpeg option
 #
 # This option is to control the version of FFmpeg that OpenRV downloads and installs.
