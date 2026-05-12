@@ -39,6 +39,12 @@ SET(RV_DEPS_QT_PLUGINS_FOLDER
     CACHE STRING "Path to the Qt plugins folder"
 )
 
+# Folder containing QtWebEngineProcess.exe. The official Qt installer puts it in ${RV_DEPS_QT_LOCATION}/bin; conda-forge puts it in ${PREFIX}/Library/lib/qt6.
+SET(RV_DEPS_QT_WEBENGINEPROCESS_FOLDER
+    "${RV_DEPS_QT_LOCATION}/bin"
+    CACHE STRING "Folder containing QtWebEngineProcess.exe"
+)
+
 FILE(GLOB QT6_CMAKE_DIRS ${RV_DEPS_QT_LOCATION}/lib/cmake/*)
 FOREACH(
   QT6_CMAKE_DIR
@@ -359,6 +365,15 @@ IF(RV_TARGET_WINDOWS)
       ${RV_DEPS_QT_LOCATION}/bin
   )
   COPY_ONLY_LIBS_MATCHING_BUILD_TYPE(${RV_DEPS_QT_BIN_DIR} ${RV_STAGE_BIN_DIR})
+
+  # QtWebEngineProcess.exe is launched by Qt WebEngine at runtime and must sit next to rv.exe. COPY_ONLY_LIBS_MATCHING_BUILD_TYPE keeps it if it lives in the Qt
+  # bin dir (official installer layout), but conda-forge keeps it under lib/qt6, so copy it explicitly from RV_DEPS_QT_WEBENGINEPROCESS_FOLDER.
+  IF(EXISTS "${RV_DEPS_QT_WEBENGINEPROCESS_FOLDER}/QtWebEngineProcess.exe")
+    MESSAGE(STATUS "Copying QtWebEngineProcess.exe from ${RV_DEPS_QT_WEBENGINEPROCESS_FOLDER}")
+    FILE(COPY_FILE "${RV_DEPS_QT_WEBENGINEPROCESS_FOLDER}/QtWebEngineProcess.exe" "${RV_STAGE_BIN_DIR}/QtWebEngineProcess.exe" ONLY_IF_DIFFERENT)
+  ELSE()
+    MESSAGE(WARNING "QtWebEngineProcess.exe not found in ${RV_DEPS_QT_WEBENGINEPROCESS_FOLDER}; Qt WebEngine views will fail at runtime")
+  ENDIF()
 
   MESSAGE(STATUS "Copying Qt translations files ...")
   FILE(

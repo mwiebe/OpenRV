@@ -90,6 +90,7 @@ echo "[run_build] source rvcmds.sh -> $SOURCE_RC" >> "$LOG"
         -DRV_DEPS_QT_PLUGINS_FOLDER="${QT_HOME}/lib/qt6/plugins" \
         -DRV_DEPS_QT_TRANSLATIONS_FOLDER="${QT_HOME}/share/qt6/translations" \
         -DRV_DEPS_QT_RESOURCES_FOLDER="${QT_HOME}/share/qt6/resources" \
+        -DRV_DEPS_QT_WEBENGINEPROCESS_FOLDER="${QT_HOME}/lib/qt6" \
         -DRV_INSTALL_EXTRA_DLL_DIRS="${CONDA_PREFIX}/Library/bin" \
         -DRV_VFX_PLATFORM="${RV_VFX_PLATFORM}" \
         -DRV_DEPS_WIN_PERL_ROOT="${WIN_PERL}" \
